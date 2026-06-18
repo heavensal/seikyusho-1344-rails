@@ -1,0 +1,28 @@
+<% content_for :page_title, "Factures" %>
+<div class="<%= page_header_class %>"><%= link_to "Nouvelle facture", new_invoice_path, class: primary_button_class %></div>
+<div class="<%= table_wrapper_class %>">
+  <table class="<%= table_class %>">
+    <thead class="<%= table_head_class %>">
+      <tr>
+        <th class="px-4 py-3">Numéro</th>
+        <th class="px-4 py-3">Client</th>
+        <th class="px-4 py-3">Date</th>
+        <th class="px-4 py-3">Total TTC</th>
+        <th class="px-4 py-3">Statut</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-zinc-800">
+      <% @invoices.each do |invoice| %>
+        <tr class="<%= table_row_class %>">
+          <td class="px-4 py-3 font-medium"><%= link_to invoice.number, invoice, class: "hover:underline" %></td>
+          <td class="px-4 py-3"><%= invoice.client.display_name %></td>
+          <td class="px-4 py-3"><%= l invoice.issue_date %></td>
+          <td class="px-4 py-3"><%= format_currency(invoice.total_ttc) %></td>
+          <td class="px-4 py-3"><span class="rounded-full px-2 py-0.5 text-xs <%= status_badge_class(invoice.status) %>"><%= invoice_status_label(invoice.status) %></span></td>
+          <td class="px-4 py-3 text-right"><%= link_to "Voir", invoice %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

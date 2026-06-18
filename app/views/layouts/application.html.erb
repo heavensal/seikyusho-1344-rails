@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+  <head>
+    <title><%= content_for(:title) || t("layouts.app_name") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-full bg-zinc-950 text-zinc-100 antialiased">
+    <% if authenticated? %>
+      <%= render "layouts/mobile_nav" %>
+      <div class="flex min-h-screen flex-col lg:flex-row">
+        <%= render "layouts/sidebar" %>
+        <div class="flex min-w-0 flex-1 flex-col">
+          <header class="hidden border-b border-zinc-800 bg-zinc-950/90 px-6 py-4 backdrop-blur lg:block lg:px-8">
+            <% if content_for?(:page_title) %>
+              <h1 class="text-lg font-semibold tracking-tight text-zinc-100 sm:text-xl"><%= yield :page_title %></h1>
+            <% end %>
+          </header>
+          <main class="flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+            <% if content_for?(:page_title) %>
+              <h1 class="mb-4 text-lg font-semibold tracking-tight lg:hidden"><%= yield :page_title %></h1>
+            <% end %>
+            <%= render "shared/flash" %>
+            <%= yield %>
+          </main>
+        </div>
+      </div>
+    <% else %>
+      <main class="flex min-h-screen items-center justify-center px-4 py-8">
+        <%= render "shared/flash" %>
+        <%= yield %>
+      </main>
+    <% end %>
+  </body>
+</html>

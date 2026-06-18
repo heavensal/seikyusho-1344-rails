@@ -1,0 +1,24 @@
+<div class="grid gap-3 rounded-lg border border-zinc-800 bg-zinc-900/40 p-4 sm:grid-cols-12" data-invoice-item-row>
+  <%= form.hidden_field :_destroy %>
+  <div class="sm:col-span-4">
+    <%= form.label :description, class: "text-xs font-medium text-zinc-500" %>
+    <%= form.text_field :description, class: "#{field_class} text-sm" %>
+  </div>
+  <div class="sm:col-span-2">
+    <%= form.label :quantity, class: "text-xs font-medium text-zinc-500" %>
+    <%= form.number_field :quantity, step: 0.01, class: "#{field_class} text-sm" %>
+  </div>
+  <div class="sm:col-span-2">
+    <%= form.label :unit_price_ht, class: "text-xs font-medium text-zinc-500" %>
+    <%= form.number_field :unit_price_ht, step: 0.01, class: "#{field_class} text-sm" %>
+  </div>
+  <div class="sm:col-span-2">
+    <%= form.label :vat_rate, class: "text-xs font-medium text-zinc-500" %>
+    <%= form.number_field :vat_rate, step: 0.01, class: "#{field_class} text-sm" %>
+  </div>
+  <div class="flex items-end sm:col-span-2">
+    <button type="button" data-action="invoice-items#remove" class="text-sm text-rose-400 hover:text-rose-300">Supprimer</button>
+  </div>
+  <%= form.hidden_field :service_id %>
+  <%= form.hidden_field :position %>
+</div>

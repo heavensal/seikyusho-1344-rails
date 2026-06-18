@@ -1,0 +1,32 @@
+<% content_for :page_title, "Clients" %>
+
+<div class="<%= page_header_class %>">
+  <%= link_to "Nouveau client", new_client_path, class: primary_button_class %>
+</div>
+
+<div class="<%= table_wrapper_class %>">
+  <table class="<%= table_class %>">
+    <thead class="<%= table_head_class %>">
+      <tr>
+        <th class="px-4 py-3">Code</th>
+        <th class="px-4 py-3">Société</th>
+        <th class="px-4 py-3">Contact</th>
+        <th class="px-4 py-3">Email</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-zinc-800">
+      <% @clients.each do |client| %>
+        <tr class="<%= table_row_class %>">
+          <td class="px-4 py-3 font-mono text-xs"><%= client.code %></td>
+          <td class="px-4 py-3 font-medium"><%= link_to client.display_name, client, class: "hover:underline" %></td>
+          <td class="px-4 py-3"><%= [ client.first_name, client.last_name ].compact.join(" ") %></td>
+          <td class="px-4 py-3"><%= client.email %></td>
+          <td class="px-4 py-3 text-right">
+            <%= link_to "Modifier", edit_client_path(client), class: "text-zinc-400 hover:text-zinc-200" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

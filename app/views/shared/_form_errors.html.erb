@@ -1,0 +1,10 @@
+<% if record.errors.any? %>
+  <div class="mb-6 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+    <p class="font-medium"><%= pluralize(record.errors.count, "erreur") %> :</p>
+    <ul class="mt-2 list-disc pl-5">
+      <% record.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

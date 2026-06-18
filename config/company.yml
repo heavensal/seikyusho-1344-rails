@@ -1,0 +1,19 @@
+default: &default
+  name: "#1344 Solutions"
+  contact_name: "Monsieur Adam LAMOURI"
+  address_line: "4 Rue du Lacydon"
+  city_line: "13002 Marseille, FRANCE"
+  phone: "06 13 67 61 79"
+  email: "adamlamouri@1344.fr"
+  siret: "Siret 847 953 973 00017"
+  ape_code: "Code APE 63.12Z"
+  iban: "IBAN FR76 2823 3000 0121 8636 2156 592"
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default

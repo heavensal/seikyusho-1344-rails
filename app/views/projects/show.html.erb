@@ -1,0 +1,10 @@
+<% content_for :page_title, @project.name %>
+<div class="<%= page_header_class %>">
+  <%= link_to "Modifier", edit_project_path(@project), class: secondary_button_class %>
+  <%= link_to "Nouvelle facture", new_invoice_path(client_id: @project.client_id, project_id: @project.id), class: primary_button_class %>
+</div>
+<div class="<%= card_class %> max-w-2xl">
+  <p class="text-sm text-zinc-500">Client : <%= link_to @project.client.display_name, @project.client, class: "font-medium hover:underline" %></p>
+  <p class="mt-4"><span class="rounded-full px-2 py-0.5 text-xs <%= status_badge_class(@project.status) %>"><%= project_status_label(@project.status) %></span></p>
+  <% if @project.description.present? %><p class="mt-4 text-sm"><%= simple_format @project.description %></p><% end %>
+</div>

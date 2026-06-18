@@ -1,0 +1,53 @@
+<%= form_with model: invoice, class: "space-y-8", data: { controller: "invoice-items" } do |form| %>
+  <%= render "shared/form_errors", record: invoice %>
+
+  <div class="grid max-w-3xl gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :client_id, class: label_class %>
+      <%= form.collection_select :client_id, @clients, :id, :display_name, {}, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :project_id, class: label_class %>
+      <%= form.collection_select :project_id, @projects, :id, :name, { include_blank: "— Aucun —" }, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :issue_date, class: label_class %>
+      <%= form.date_field :issue_date, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :due_date, class: label_class %>
+      <%= form.date_field :due_date, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :status, class: label_class %>
+      <%= form.select :status, Invoice.statuses.keys.map { |s| [ invoice_status_label(s), s ] }, {}, class: input_class %>
+    </div>
+  </div>
+
+  <div>
+    <div class="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="font-semibold text-zinc-100">Lignes de facture</h2>
+      <button type="button" data-action="invoice-items#add" class="<%= secondary_button_class %>">Ajouter une ligne</button>
+    </div>
+    <div data-invoice-items-target="container" class="space-y-3">
+      <%= form.fields_for :invoice_items do |item_form| %>
+        <%= render "invoice_item_fields", form: item_form %>
+      <% end %>
+    </div>
+    <template data-invoice-items-target="template">
+      <%= form.fields_for :invoice_items, InvoiceItem.new, child_index: "NEW_RECORD" do |item_form| %>
+        <%= render "invoice_item_fields", form: item_form %>
+      <% end %>
+    </template>
+  </div>
+
+  <div class="max-w-3xl">
+    <%= form.label :notes, class: label_class %>
+    <%= form.text_area :notes, rows: 3, class: input_class %>
+  </div>
+
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <%= form.submit class: primary_button_class %>
+    <%= link_to "Annuler", invoice.persisted? ? invoice : invoices_path, class: secondary_button_class %>
+  </div>
+<% end %>

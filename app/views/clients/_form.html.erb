@@ -1,0 +1,59 @@
+<%= form_with model: client, class: "space-y-6 max-w-2xl" do |form| %>
+  <%= render "shared/form_errors", record: client %>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <%= form.label :company_name, class: label_class %>
+      <%= form.text_field :company_name, class: field_class %>
+    </div>
+    <div>
+      <%= form.label :first_name, class: label_class %>
+      <%= form.text_field :first_name, class: field_class %>
+    </div>
+    <div>
+      <%= form.label :last_name, class: label_class %>
+      <%= form.text_field :last_name, class: field_class %>
+    </div>
+    <div>
+      <%= form.label :email, class: label_class %>
+      <%= form.email_field :email, class: field_class %>
+    </div>
+    <div>
+      <%= form.label :phone, class: label_class %>
+      <%= form.text_field :phone, class: field_class %>
+    </div>
+    <div class="sm:col-span-2">
+      <%= form.label :address, class: label_class %>
+      <%= form.text_field :address, class: field_class %>
+    </div>
+    <div>
+      <%= form.label :postal_code, class: label_class %>
+      <%= form.text_field :postal_code, class: field_class %>
+    </div>
+    <div>
+      <%= form.label :city, class: label_class %>
+      <%= form.text_field :city, class: field_class %>
+    </div>
+    <div>
+      <%= form.label :country, class: label_class %>
+      <%= form.text_field :country, class: field_class %>
+    </div>
+    <div>
+      <%= form.label :siret, class: label_class %>
+      <%= form.text_field :siret, class: field_class %>
+    </div>
+    <div>
+      <%= form.label :vat_number, class: label_class %>
+      <%= form.text_field :vat_number, class: field_class %>
+    </div>
+    <div class="sm:col-span-2">
+      <%= form.label :notes, class: label_class %>
+      <%= form.text_area :notes, rows: 4, class: field_class %>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <%= form.submit class: primary_button_class %>
+    <%= link_to "Annuler", client.persisted? ? client : clients_path, class: secondary_button_class %>
+  </div>
+<% end %>

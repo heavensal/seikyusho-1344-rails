@@ -1,0 +1,11 @@
+{
+  "name": "seikyusho-1344-rails",
+  "private": true,
+  "description": "Puppeteer (Chromium) pour la génération PDF via Grover",
+  "scripts": {
+    "puppeteer:path": "node script/puppeteer_executable_path.cjs"
+  },
+  "dependencies": {
+    "puppeteer": "^24.36.0"
+  }
+}

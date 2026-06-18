@@ -1,0 +1,76 @@
+<% title = Invoices::PdfTitle.call(@invoice) %>
+<% issuer = Rails.application.config_for(:company) %>
+
+<header class="border-b border-slate-300 pb-8">
+  <div class="flex flex-col gap-8 sm:flex-row sm:justify-between">
+    <div class="text-sm leading-relaxed text-slate-800">
+      <p class="text-base font-bold text-slate-900"><%= issuer.name %></p>
+      <p class="mt-2"><%= issuer.contact_name %></p>
+      <p><%= issuer.address_line %></p>
+      <p><%= issuer.city_line %></p>
+      <p class="mt-2"><%= issuer.phone %></p>
+      <p><%= issuer.email %></p>
+      <p class="mt-2"><%= issuer.siret %></p>
+      <p><%= issuer.ape_code %></p>
+      <p class="mt-1 font-medium"><%= issuer.iban %></p>
+    </div>
+
+    <div class="text-sm leading-relaxed text-slate-800 sm:text-right">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Client</p>
+      <p class="mt-2 font-semibold text-slate-900"><%= @invoice.client.display_name %></p>
+      <% if @invoice.client.full_address.present? %>
+        <p class="mt-1 whitespace-pre-line"><%= @invoice.client.full_address %></p>
+      <% end %>
+      <% if @invoice.client.siret.present? %><p class="mt-2">SIRET : <%= @invoice.client.siret %></p><% end %>
+      <% if @invoice.client.vat_number.present? %><p>TVA : <%= @invoice.client.vat_number %></p><% end %>
+      <% if @invoice.client.email.present? %><p class="mt-2"><%= @invoice.client.email %></p><% end %>
+      <% if @invoice.client.phone.present? %><p><%= @invoice.client.phone %></p><% end %>
+    </div>
+  </div>
+</header>
+
+<section class="mt-10">
+  <h1 class="text-xl font-bold tracking-tight text-slate-900"><%= title[:line1] %></h1>
+  <p class="mt-2 text-base text-slate-700"><%= title[:line2] %></p>
+  <% if @invoice.due_date %>
+    <p class="mt-4 text-sm text-slate-600">Échéance : <%= l @invoice.due_date %></p>
+  <% end %>
+</section>
+
+<table class="mt-10 w-full border-collapse text-sm">
+  <thead>
+    <tr class="border-b-2 border-slate-800 text-left">
+      <th class="py-2 pr-2">Description</th>
+      <th class="py-2 text-right">Qté</th>
+      <th class="py-2 text-right">PU HT</th>
+      <th class="py-2 text-right">TVA</th>
+      <th class="py-2 pl-2 text-right">Total HT</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @invoice.invoice_items.each do |item| %>
+      <tr class="border-b border-slate-200">
+        <td class="py-3 pr-2"><%= item.description %></td>
+        <td class="py-3 text-right"><%= item.quantity %></td>
+        <td class="py-3 text-right"><%= number_to_currency(item.unit_price_ht, unit: "€") %></td>
+        <td class="py-3 text-right"><%= item.vat_rate %>%</td>
+        <td class="py-3 pl-2 text-right"><%= number_to_currency(item.line_total_ht, unit: "€") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div class="mt-10 flex justify-end">
+  <dl class="w-64 space-y-2 text-sm">
+    <div class="flex justify-between gap-4"><dt class="text-slate-600">Total HT</dt><dd class="font-medium"><%= number_to_currency(@invoice.subtotal_ht, unit: "€") %></dd></div>
+    <div class="flex justify-between gap-4"><dt class="text-slate-600">TVA</dt><dd class="font-medium"><%= number_to_currency(@invoice.vat_amount, unit: "€") %></dd></div>
+    <div class="flex justify-between gap-4 border-t border-slate-800 pt-2 text-base font-bold"><dt>Total TTC</dt><dd><%= number_to_currency(@invoice.total_ttc, unit: "€") %></dd></div>
+  </dl>
+</div>
+
+<footer class="mt-14 border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-500">
+  <p>TVA non applicable, art. 293 B du CGI — Micro-entrepreneur.</p>
+  <p class="mt-2">Paiement par virement sous 30 jours. Pénalités de retard selon la loi en vigueur.</p>
+  <p class="mt-2 text-slate-600">Réf. interne : <span class="font-mono"><%= @invoice.number %></span></p>
+  <% if @invoice.notes.present? %><p class="mt-4 text-slate-700"><%= @invoice.notes %></p><% end %>
+</footer>

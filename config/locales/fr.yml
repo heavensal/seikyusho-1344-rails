@@ -1,0 +1,99 @@
+fr:
+  date:
+    formats:
+      default: "%d/%m/%Y"
+      long: "%d %B %Y"
+  time:
+    formats:
+      default: "%d/%m/%Y %H:%M"
+
+  activerecord:
+    models:
+      client: Client
+      project: Projet
+      service: Prestation
+      invoice: Facture
+      invoice_item: Ligne de facture
+    attributes:
+      client:
+        code: Code
+        company_name: Société
+        first_name: Prénom
+        last_name: Nom
+        email: Email
+        phone: Téléphone
+        address: Adresse
+        postal_code: Code postal
+        city: Ville
+        country: Pays
+        siret: SIRET
+        vat_number: TVA intracommunautaire
+        notes: Notes internes
+      project:
+        name: Nom
+        description: Description
+        status: Statut
+        notes: Notes
+      service:
+        name: Nom
+        description: Description
+        default_unit_price_ht: Prix HT par défaut
+        daily_rate_ht: TJM HT
+        vat_rate: TVA (%)
+      invoice:
+        number: Numéro
+        issue_date: Date d'émission
+        due_date: Date d'échéance
+        status: Statut
+        notes: Notes
+        subtotal_ht: Total HT
+        vat_amount: TVA
+        total_ttc: Total TTC
+      invoice_item:
+        description: Description
+        quantity: Quantité
+        unit_price_ht: Prix unitaire HT
+        vat_rate: TVA (%)
+
+  invoices:
+    statuses:
+      draft: Brouillon
+      sent: Envoyée
+      paid: Payée
+      cancelled: Annulée
+
+  projects:
+    statuses:
+      draft: Brouillon
+      active: Actif
+      on_hold: En pause
+      completed: Terminé
+      cancelled: Annulé
+
+  dashboard:
+    title: Tableau de bord
+    revenue: Chiffre d'affaires
+    unpaid_invoices: Factures impayées
+    recent_invoices: Dernières factures
+    recent_clients: Derniers clients
+    recent_projects: Derniers projets
+
+  layouts:
+    app_name: "#1344 Solutions"
+    nav:
+      dashboard: Tableau de bord
+      clients: Clients
+      projects: Projets
+      services: Prestations
+      invoices: Factures
+      logout: Déconnexion
+
+  helpers:
+    submit:
+      create: Créer
+      update: Enregistrer
+
+  flash:
+    created: "%{model} créé(e) avec succès."
+    updated: "%{model} mis(e) à jour avec succès."
+    destroyed: "%{model} supprimé(e) avec succès."

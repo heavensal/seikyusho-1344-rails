@@ -1,0 +1,20 @@
+<header class="sticky top-0 z-40 border-b border-zinc-800 bg-zinc-950/95 backdrop-blur lg:hidden">
+  <div class="flex items-center justify-between px-4 py-3">
+    <span class="bg-gradient-to-r from-zinc-200 to-zinc-400 bg-clip-text text-sm font-semibold text-transparent"><%= t("layouts.app_name") %></span>
+    <details class="group relative">
+      <summary class="list-none cursor-pointer rounded-lg border border-zinc-700 px-3 py-2 text-sm text-zinc-300 marker:content-none hover:border-zinc-500 hover:text-zinc-100 [&::-webkit-details-marker]:hidden">
+        Menu
+      </summary>
+      <nav class="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-zinc-700 bg-zinc-900 py-2 shadow-xl ring-1 ring-zinc-400/20">
+        <%= link_to t("layouts.nav.dashboard"), root_path, class: nav_link_class(root_path) + " mx-2" %>
+        <%= link_to t("layouts.nav.clients"), clients_path, class: nav_link_class(clients_path) + " mx-2" %>
+        <%= link_to t("layouts.nav.projects"), projects_path, class: nav_link_class(projects_path) + " mx-2" %>
+        <%= link_to t("layouts.nav.services"), services_path, class: nav_link_class(services_path) + " mx-2" %>
+        <%= link_to t("layouts.nav.invoices"), invoices_path, class: nav_link_class(invoices_path) + " mx-2" %>
+        <div class="mx-2 mt-2 border-t border-zinc-800 pt-2">
+          <%= button_to t("layouts.nav.logout"), auth_session_path, method: :delete, class: nav_logout_button_class %>
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>

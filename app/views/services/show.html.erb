@@ -1,0 +1,7 @@
+<% content_for :page_title, @service.name %>
+<%= link_to "Modifier", edit_service_path(@service), class: secondary_button_class %>
+<div class="mt-6 <%= card_class %> max-w-xl text-sm">
+  <p><strong>Prix HT :</strong> <%= format_currency(@service.default_unit_price_ht) %></p>
+  <p class="mt-2"><strong>TVA :</strong> <%= @service.vat_rate %>%</p>
+  <% if @service.description.present? %><p class="mt-4"><%= simple_format @service.description %></p><% end %>
+</div>

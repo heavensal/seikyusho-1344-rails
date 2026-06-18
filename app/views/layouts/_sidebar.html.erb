@@ -1,0 +1,16 @@
+<aside class="hidden w-56 shrink-0 flex-col border-r border-zinc-800 bg-zinc-950 lg:flex">
+  <div class="border-b border-zinc-800 px-5 py-6">
+    <p class="text-xs font-medium uppercase tracking-wider text-zinc-500">CRM</p>
+    <p class="mt-1 bg-gradient-to-r from-zinc-200 to-zinc-400 bg-clip-text text-sm font-semibold text-transparent"><%= t("layouts.app_name") %></p>
+  </div>
+  <nav class="flex flex-1 flex-col gap-1 px-3 py-4">
+    <%= link_to t("layouts.nav.dashboard"), root_path, class: nav_link_class(root_path) %>
+    <%= link_to t("layouts.nav.clients"), clients_path, class: nav_link_class(clients_path) %>
+    <%= link_to t("layouts.nav.projects"), projects_path, class: nav_link_class(projects_path) %>
+    <%= link_to t("layouts.nav.services"), services_path, class: nav_link_class(services_path) %>
+    <%= link_to t("layouts.nav.invoices"), invoices_path, class: nav_link_class(invoices_path) %>
+  </nav>
+  <div class="border-t border-zinc-800 px-3 py-4">
+    <%= button_to t("layouts.nav.logout"), auth_session_path, method: :delete, class: nav_logout_button_class %>
+  </div>
+</aside>

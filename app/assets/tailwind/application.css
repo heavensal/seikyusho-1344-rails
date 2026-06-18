@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #09090b;
+  --color-surface-raised: #18181b;
+  --color-accent-silver: #d4d4d8;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+}

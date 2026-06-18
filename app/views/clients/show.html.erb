@@ -1,0 +1,52 @@
+<% content_for :page_title, @client.display_name %>
+
+<div class="<%= page_header_class %> flex-wrap">
+  <%= link_to "Modifier", edit_client_path(@client), class: secondary_button_class %>
+  <%= link_to "Nouveau projet", new_project_path(client_id: @client.id), class: secondary_button_class %>
+  <%= link_to "Nouvelle facture", new_invoice_path(client_id: @client.id), class: primary_button_class %>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-2">
+  <div class="<%= card_class %>">
+    <p class="text-xs font-medium uppercase text-zinc-500">Code client</p>
+    <p class="mt-1 font-mono text-lg"><%= @client.code %></p>
+    <dl class="mt-6 space-y-3 text-sm">
+      <% if @client.email.present? %><div><dt class="text-zinc-500">Email</dt><dd><%= @client.email %></dd></div><% end %>
+      <% if @client.phone.present? %><div><dt class="text-zinc-500">Téléphone</dt><dd><%= @client.phone %></dd></div><% end %>
+      <% if @client.full_address.present? %><div><dt class="text-zinc-500">Adresse</dt><dd class="whitespace-pre-line"><%= @client.full_address %></dd></div><% end %>
+      <% if @client.siret.present? %><div><dt class="text-zinc-500">SIRET</dt><dd><%= @client.siret %></dd></div><% end %>
+      <% if @client.notes.present? %><div><dt class="text-zinc-500">Notes</dt><dd><%= simple_format @client.notes %></dd></div><% end %>
+    </dl>
+  </div>
+
+  <div class="space-y-6">
+    <div class="<%= card_class %>">
+      <h2 class="mb-4 font-semibold">Projets</h2>
+      <% if @projects.any? %>
+        <ul class="space-y-2 text-sm">
+          <% @projects.each do |project| %>
+            <li><%= link_to project.name, project, class: "font-medium hover:underline" %></li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-sm text-zinc-500">Aucun projet.</p>
+      <% end %>
+    </div>
+
+    <div class="<%= card_class %>">
+      <h2 class="mb-4 font-semibold">Factures récentes</h2>
+      <% if @invoices.any? %>
+        <ul class="space-y-2 text-sm">
+          <% @invoices.each do |invoice| %>
+            <li class="flex justify-between">
+              <%= link_to invoice.number, invoice, class: "font-medium hover:underline" %>
+              <span><%= format_currency(invoice.total_ttc) %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-sm text-zinc-500">Aucune facture.</p>
+      <% end %>
+    </div>
+  </div>
+</div>

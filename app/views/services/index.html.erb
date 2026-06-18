@@ -1,0 +1,26 @@
+<% content_for :page_title, "Prestations" %>
+<div class="<%= page_header_class %>"><%= link_to "Nouvelle prestation", new_service_path, class: primary_button_class %></div>
+<div class="<%= table_wrapper_class %>">
+  <table class="<%= table_class %>">
+    <thead class="<%= table_head_class %>">
+      <tr>
+        <th class="px-4 py-3">Nom</th>
+        <th class="px-4 py-3">Prix HT</th>
+        <th class="px-4 py-3">TJM</th>
+        <th class="px-4 py-3">TVA</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-zinc-800">
+      <% @services.each do |service| %>
+        <tr class="<%= table_row_class %>">
+          <td class="px-4 py-3 font-medium"><%= link_to service.name, service, class: "hover:underline" %></td>
+          <td class="px-4 py-3"><%= format_currency(service.default_unit_price_ht) %></td>
+          <td class="px-4 py-3"><%= service.daily_rate_ht.present? ? format_currency(service.daily_rate_ht) : "—" %></td>
+          <td class="px-4 py-3"><%= service.vat_rate %>%</td>
+          <td class="px-4 py-3 text-right"><%= link_to "Modifier", edit_service_path(service) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

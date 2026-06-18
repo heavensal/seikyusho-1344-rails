@@ -1,0 +1,16 @@
+<div class="w-full max-w-md <%= card_class %>">
+  <h1 class="bg-gradient-to-r from-zinc-200 to-zinc-400 bg-clip-text text-2xl font-semibold tracking-tight text-transparent"><%= t("layouts.app_name") %></h1>
+  <p class="mt-1 text-sm text-zinc-500">Connexion à l'espace privé</p>
+
+  <%= form_with url: auth_session_path, class: "mt-8 space-y-4" do |form| %>
+    <div>
+      <%= form.label :email_address, "Email", class: label_class %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", class: input_class %>
+    </div>
+    <div>
+      <%= form.label :password, "Mot de passe", class: label_class %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72, class: input_class %>
+    </div>
+    <%= form.submit "Se connecter", class: primary_button_class + " w-full" %>
+  <% end %>
+</div>

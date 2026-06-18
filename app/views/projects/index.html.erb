@@ -1,0 +1,24 @@
+<% content_for :page_title, "Projets" %>
+<div class="<%= page_header_class %>"><%= link_to "Nouveau projet", new_project_path, class: primary_button_class %></div>
+<div class="<%= table_wrapper_class %>">
+  <table class="<%= table_class %>">
+    <thead class="<%= table_head_class %>">
+      <tr>
+        <th class="px-4 py-3">Projet</th>
+        <th class="px-4 py-3">Client</th>
+        <th class="px-4 py-3">Statut</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-zinc-800">
+      <% @projects.each do |project| %>
+        <tr class="<%= table_row_class %>">
+          <td class="px-4 py-3 font-medium"><%= link_to project.name, project, class: "hover:underline" %></td>
+          <td class="px-4 py-3"><%= link_to project.client.display_name, project.client, class: "hover:underline" %></td>
+          <td class="px-4 py-3"><span class="rounded-full px-2 py-0.5 text-xs <%= status_badge_class(project.status) %>"><%= project_status_label(project.status) %></span></td>
+          <td class="px-4 py-3 text-right"><%= link_to "Modifier", edit_project_path(project) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

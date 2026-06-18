@@ -1,0 +1,17 @@
+<div class="<%= card_class %>">
+  <div class="mb-4 flex items-center justify-between">
+    <h2 class="font-semibold"><%= title %></h2>
+    <%= link_to "Voir tout", path, class: "text-sm text-zinc-400 hover:text-zinc-200" %>
+  </div>
+  <% if records.any? %>
+    <ul class="space-y-3">
+      <% records.each do |record| %>
+        <li class="flex items-center justify-between text-sm">
+          <%= yield record %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-sm text-zinc-500">Aucun élément.</p>
+  <% end %>
+</div>

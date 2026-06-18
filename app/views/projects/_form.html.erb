@@ -1,0 +1,29 @@
+<%= form_with model: project, class: "space-y-6 max-w-2xl" do |form| %>
+  <%= render "shared/form_errors", record: project %>
+  <div class="space-y-4">
+    <div>
+      <%= form.label :client_id, class: label_class %>
+      <%= form.collection_select :client_id, Client.order(:company_name), :id, :display_name, {}, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :name, class: label_class %>
+      <%= form.text_field :name, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :status, class: label_class %>
+      <%= form.select :status, Project.statuses.keys.map { |s| [ project_status_label(s), s ] }, {}, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :description, class: label_class %>
+      <%= form.text_area :description, rows: 4, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :notes, class: label_class %>
+      <%= form.text_area :notes, rows: 3, class: input_class %>
+    </div>
+  </div>
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <%= form.submit class: primary_button_class %>
+    <%= link_to "Annuler", project.persisted? ? project : projects_path, class: secondary_button_class %>
+  </div>
+<% end %>

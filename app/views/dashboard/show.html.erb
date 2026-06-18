@@ -1,0 +1,48 @@
+<% content_for :page_title, t("dashboard.title") %>
+
+<div class="grid gap-6 lg:grid-cols-3">
+  <div class="<%= card_class %> lg:col-span-1">
+    <p class="text-sm text-zinc-500"><%= t("dashboard.revenue") %></p>
+    <p class="mt-2 text-3xl font-semibold"><%= format_currency(@revenue) %></p>
+    <p class="mt-1 text-xs text-zinc-500">Factures payées</p>
+  </div>
+
+  <div class="<%= card_class %> lg:col-span-2">
+    <div class="mb-4 flex items-center justify-between">
+      <h2 class="font-semibold"><%= t("dashboard.unpaid_invoices") %></h2>
+      <%= link_to "Voir tout", invoices_path, class: "text-sm text-zinc-400 hover:text-zinc-200" %>
+    </div>
+    <% if @unpaid_invoices.any? %>
+      <ul class="divide-y divide-zinc-800">
+        <% @unpaid_invoices.each do |invoice| %>
+          <li class="flex items-center justify-between py-3">
+            <%= link_to invoice.number, invoice, class: "font-medium hover:underline" %>
+            <div class="text-right text-sm">
+              <p><%= format_currency(invoice.total_ttc) %></p>
+              <span class="inline-flex rounded-full px-2 py-0.5 text-xs <%= status_badge_class(invoice.status) %>"><%= invoice_status_label(invoice.status) %></span>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-sm text-zinc-500">Aucune facture impayée.</p>
+    <% end %>
+  </div>
+</div>
+
+<div class="mt-8 grid gap-6 lg:grid-cols-3">
+  <%= render "dashboard/list_card", title: t("dashboard.recent_invoices"), records: @recent_invoices, path: invoices_path do |invoice| %>
+    <%= link_to invoice.number, invoice, class: "font-medium hover:underline" %>
+    <span class="text-sm text-zinc-500"><%= format_currency(invoice.total_ttc) %></span>
+  <% end %>
+
+  <%= render "dashboard/list_card", title: t("dashboard.recent_clients"), records: @recent_clients, path: clients_path do |client| %>
+    <%= link_to client.display_name, client, class: "font-medium hover:underline" %>
+    <span class="text-sm text-zinc-500"><%= client.code %></span>
+  <% end %>
+
+  <%= render "dashboard/list_card", title: t("dashboard.recent_projects"), records: @recent_projects, path: projects_path do |project| %>
+    <%= link_to project.name, project, class: "font-medium hover:underline" %>
+    <span class="text-sm text-zinc-500"><%= project.client.display_name %></span>
+  <% end %>
+</div>

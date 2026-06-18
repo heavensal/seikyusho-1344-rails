@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <% if (tailwind = Rails.root.join("app/assets/builds/tailwind.css")).exist? %>
+      <style><%= tailwind.read %></style>
+    <% end %>
+    <style>
+      @page {
+        size: A4;
+        margin: 20mm 18mm;
+      }
+      body {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        color: #0f172a;
+        margin: 0;
+        padding: 0;
+      }
+      .pdf-page {
+        padding: 4mm 2mm;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-sm">
+    <div class="pdf-page">
+      <%= yield %>
+    </div>
+  </body>
+</html>

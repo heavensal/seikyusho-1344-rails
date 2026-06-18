@@ -1,0 +1,29 @@
+<%= form_with model: service, class: "space-y-6 max-w-2xl" do |form| %>
+  <%= render "shared/form_errors", record: service %>
+  <div class="space-y-4">
+    <div>
+      <%= form.label :name, class: label_class %>
+      <%= form.text_field :name, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :description, class: label_class %>
+      <%= form.text_area :description, rows: 3, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :default_unit_price_ht, class: label_class %>
+      <%= form.number_field :default_unit_price_ht, step: 0.01, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :daily_rate_ht, class: label_class %>
+      <%= form.number_field :daily_rate_ht, step: 0.01, class: input_class %>
+    </div>
+    <div>
+      <%= form.label :vat_rate, class: label_class %>
+      <%= form.number_field :vat_rate, step: 0.01, class: input_class %>
+    </div>
+  </div>
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <%= form.submit class: primary_button_class %>
+    <%= link_to "Annuler", service.persisted? ? service : services_path, class: secondary_button_class %>
+  </div>
+<% end %>
